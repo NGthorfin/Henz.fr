@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Henz - Official Store</title>
+
+<style>
+body { margin:0; font-family:Arial,sans-serif; background:#0a0a0a; color:white; text-align:center; scroll-behavior:smooth; }
+nav { position:fixed; top:0; width:100%; padding:20px 50px; display:flex; justify-content:space-between; background:#000; z-index:1000; }
+nav .logo { font-size:1.5em; letter-spacing:4px; }
+nav a { color:white; margin-left:30px; text-decoration:none; font-weight:bold; transition:0.3s; }
+nav a:hover { color:#e10600; }
+header { padding:160px 20px 100px; background:linear-gradient(90deg, #000, #1a0000); box-shadow:0 0 50px rgba(225,6,0,0.6); animation:fadeDown 1s ease-out; }
+header h1 { font-size:3em; margin:0; letter-spacing:6px; }
+.badge { margin-top:20px; display:inline-block; padding:12px 25px; background:#e10600; border-radius:30px; font-weight:bold; box-shadow:0 0 25px #e10600; animation:pulse 2s infinite; }
+.section { padding:80px 20px; }
+h2 { color:#e10600; margin-bottom:40px; }
+.card-container { display:flex; flex-wrap:wrap; justify-content:center; gap:25px; }
+.card, .product-card { background:#111; padding:25px; border-radius:20px; width:260px; box-shadow:0 0 20px rgba(225,6,0,0.2); transition:0.3s; cursor:pointer; opacity:0; transform:translateY(40px); }
+.card.show, .product-card.show { opacity:1; transform:translateY(0); transition:0.6s ease; }
+.card:hover, .product-card:hover { box-shadow:0 0 35px rgba(225,6,0,0.7); }
+.card h3, .product-card h3 { color:#e10600; margin:10px 0; }
+.card p { font-size:0.9em; color:#ccc; }
+.btn { display:inline-block; margin-top:60px; padding:15px 40px; font-size:1.2em; font-weight:bold; text-decoration:none; color:white; border-radius:40px; background:linear-gradient(90deg,#000,#e10600); box-shadow:0 0 25px rgba(225,6,0,0.6); transition:0.3s; }
+.btn:hover { transform:scale(1.1); box-shadow:0 0 40px rgba(225,6,0,1); }
+.products { display:flex; flex-wrap:wrap; justify-content:center; gap:30px; padding:80px 20px; }
+.product-card img { width:100px; margin-bottom:20px; }
+.product-card .price { color:#e10600; font-weight:bold; margin-bottom:10px; }
+.product-card .buy-btn { padding:12px 30px; border-radius:40px; background:linear-gradient(90deg,#000,#e10600); color:white; font-weight:bold; border:none; cursor:pointer; box-shadow:0 0 20px rgba(225,6,0,0.6); transition:0.3s; }
+.product-card .buy-btn:hover { transform:scale(1.1); box-shadow:0 0 40px rgba(225,6,0,1); }
+.modal { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.85); justify-content:center; align-items:center; z-index:2000; }
+.modal-content { background:#111; padding:30px; border-radius:20px; width:90%; max-width:400px; text-align:left; position:relative; }
+.modal-content h3 { color:#e10600; margin-top:0; }
+.modal-content label { display:block; margin:10px 0 5px;}
+.modal-content input { width:100%; padding:8px; border-radius:8px; border:none; margin-bottom:15px;}
+.modal-content .total { color:#e10600; font-weight:bold; margin-bottom:20px; }
+.modal-content .pay-btn { width:100%; background:#e10600; color:white; border:none; padding:12px; border-radius:40px; font-weight:bold; cursor:pointer; }
+.modal-content .close { position:absolute; top:15px; right:20px; font-size:20px; cursor:pointer; color:white; }
+footer { padding:30px; background:#000; color:#777; margin-top:60px; }
+@keyframes pulse {0%{box-shadow:0 0 15px #e10600;}50%{box-shadow:0 0 35px #e10600;}100%{box-shadow:0 0 15px #e10600;}}
+@keyframes fadeDown {from{opacity:0; transform:translateY(-40px);} to{opacity:1; transform:translateY(0);}}
+@media(max-width:768px){ .card, .product-card { width:90%; } }
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">HENZ</div>
+    <div>
+        <a href="#accueil">Accueil</a>
+        <a href="#shop">Acheter</a>
+    </div>
+</nav>
+
+<header id="accueil">
+    <h1>HENZ STORE</h1>
+    <p>Official • Secure • Instant</p>
+    <div class="badge">100% OFFICIAL</div>
+</header>
+
+<section class="section">
+<h2>Nos Services</h2>
+<div class="card-container">
+    <div class="card"><h3>Nitro Boost</h3><p>Officiel et instantané.</p></div>
+    <div class="card"><h3>Nitro Basic</h3><p>Accès rapide et sécurisé.</p></div>
+    <div class="card"><h3>Décoration Profil</h3><p>Personnalise ton profil.</p></div>
+    <div class="card"><h3>Bot Discord</h3><p>Bot prêt à l’emploi.</p></div>
+    <div class="card"><h3>Server Boost 1 mois</h3><p>14 boosts pour 1 mois.</p></div>
+</div>
+<a href="#shop" class="btn">🔥 Acheter</a>
+</section>
+
+<section id="shop">
+<h2>Nos Produits</h2>
+<div class="products">
+    <div class="product-card" data-name="Nitro Boost" data-price="3">
+        
+        <h3>Nitro Boost</h3>
+        <div class="price">3€</div>
+        <button class="buy-btn">Acheter</button>
+    </div>
+    <div class="product-card" data-name="Nitro Basic" data-price="1.55">
+        
+        <h3>Nitro Basic</h3>
+        <div class="price">1.55€</div>
+        <button class="buy-btn">Acheter</button>
+    </div>
+    <div class="product-card" data-name="Décoration Profil" data-price="2.3">
+        
+        <h3>Décoration Profil</h3>
+        <div class="price">2.30€</div>
+        <button class="buy-btn">Acheter</button>
+    </div>
+    <div class="product-card" data-name="Bot Discord (1 mois)" data-price="5">
+        
+        <h3>Bot Discord</h3>
+        <div class="price">5€</div>
+        <button class="buy-btn">Acheter</button>
+    </div>
+    <div class="product-card" data-name="Server Boost 14 boosts (1 mois)" data-price="3.5">
+       
+        <h3>Server Boost 14 boosts</h3>
+        <div class="price">3.50€</div>
+        <button class="buy-btn">Acheter</button>
+    </div>
+</div>
+</section>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h3 id="modalName">Produit</h3>
+    <label>Quantité :</label>
+    <input type="number" id="quantity" value="1" min="1">
+    <div class="total">Total : <span id="totalPrice">0</span>€</div>
+    <button class="pay-btn" id="payBtn">Payer</button>
+</div>
+</div>
+
+<footer>
+© 2026 Henz Store
+</footer>
+
+<script>
+// APPARITION CARTES
+const cards = document.querySelectorAll('.card, .product-card');
+window.addEventListener('scroll', () => { cards.forEach(card => { const rect = card.getBoundingClientRect(); if(rect.top < window.innerHeight - 100){ card.classList.add('show'); } }); });
+
+// MODAL
+const modal = document.getElementById('modal');
+const modalName = document.getElementById('modalName');
+const quantity = document.getElementById('quantity');
+const totalPrice = document.getElementById('totalPrice');
+let currentPrice = 0;
+let currentProduct = '';
+
+document.querySelectorAll('.product-card .buy-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+        const card = e.target.closest('.product-card');
+        currentPrice = parseFloat(card.dataset.price);
+        currentProduct = card.dataset.name;
+        modalName.textContent = currentProduct;
+        quantity.value = 1;
+        totalPrice.textContent = currentPrice.toFixed(2);
+        modal.style.display = 'flex';
+    });
+});
+
+quantity.addEventListener('input', ()=>{
+    let qty = parseInt(quantity.value); if(qty<1) qty=1;
+    totalPrice.textContent = (currentPrice*qty).toFixed(2);
+});
+
+function closeModal(){ modal.style.display='none'; }
+
+document.getElementById('payBtn').addEventListener('click', ()=>{
+    const qty = parseInt(quantity.value);
+    const amount = (currentPrice*qty).toFixed(2);
+    // 🔴 paypal.me/ThorfinYagami
+    window.location.href = "https://www.paypal.me/ThorfinYagami/" + amount;
+});
+</script>
+
+</body>
+</html>
